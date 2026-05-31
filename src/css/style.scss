@@ -1,0 +1,4 @@
+// Customize Bootstrap by overriding its Sass variables BEFORE importing it.
+$primary: #2c6e49; // custom brand colour
+
+@import "bootstrap/scss/bootstrap";
