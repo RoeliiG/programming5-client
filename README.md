@@ -38,5 +38,7 @@ Both calls use the Fetch API with `async/await`. The backend's Add endpoint is i
 
 ## Styling
 
-Bootstrap, customized through Sass (`src/css/style.scss` overrides `$primary` before importing
-Bootstrap's SCSS).
+`src/css/style.scss` customizes Bootstrap through Sass — it overrides `$primary`, `$body-bg`,
+`$body-color`, the heading/body font families and `$border-radius` **before** importing Bootstrap.
+On top of that it adds a small "estate desk" theme (warm paper, ink text, one deep-green accent,
+Fraunces + Hanken Grotesk type) using SCSS variables, nesting and a reusable `field-control` mixin.

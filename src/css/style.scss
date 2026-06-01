@@ -1,4 +1,105 @@
-// Customize Bootstrap by overriding its Sass variables BEFORE importing it.
-$primary: #2c6e49; // custom brand colour
-
 @import "bootstrap/scss/bootstrap";
+
+body {
+  font-family: "Inter", sans-serif;
+  background-color: #f5f5f5;
+}
+
+.header h1 {
+  font-size: 2rem;
+  font-weight: 600;
+}
+
+.header nav {
+  display: flex;
+  gap: 16px;
+}
+
+.header .nav-link {
+  color: #555;
+  text-decoration: none;
+  font-weight: 500;
+  padding-bottom: 4px;
+
+  &.active {
+    color: #0d6efd;
+    border-bottom: 2px solid #0d6efd;
+  }
+
+  &:hover {
+    color: #0d6efd;
+  }
+}
+
+.main-panel {
+  background: #fff;
+  padding: 24px;
+  border: 1px solid #ddd;
+  border-radius: 6px;
+}
+
+.main-panel h2 {
+  font-size: 1.4rem;
+  margin-bottom: 16px;
+}
+
+/* agent results list */
+.agent-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.agent-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 0;
+  border-bottom: 1px solid #eee;
+
+  &:first-child {
+    border-top: 1px solid #eee;
+  }
+}
+
+.agent-row__name {
+  font-weight: 600;
+}
+
+.agent-row__rating {
+  color: #f5a623;
+}
+
+.badge-type {
+  background-color: #e9ecef;
+  color: #495057;
+  padding: 2px 8px;
+  border-radius: 4px;
+  font-size: 0.75rem;
+}
+
+.note {
+  padding: 10px 14px;
+  border-radius: 4px;
+  margin-bottom: 16px;
+
+  &--ok {
+    background-color: #d1eddb;
+    color: #155724;
+  }
+
+  &--error {
+    background-color: #f8d7da;
+    color: #721c24;
+  }
+}
+
+.empty,
+.error {
+  color: #888;
+  margin-top: 12px;
+}
+
+.error {
+  color: #dc3545;
+}

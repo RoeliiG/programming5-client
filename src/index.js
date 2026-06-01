@@ -45,19 +45,22 @@ searchForm.addEventListener("submit", async e => {
   try {
     const agents = await searchAgents(query);
     if (agents.length === 0) {
-      searchResults.innerHTML = "<p class=\"text-muted\">No agents found.</p>";
+      searchResults.innerHTML = "<p class=\"empty\">No agents match that name.</p>";
       return;
     }
     const rows = agents
-      .map(a => `<tr><td>${escapeHtml(a.name)}</td><td>${escapeHtml(a.agentType)}</td><td>${a.rating}</td></tr>`)
+      .map(a => `
+        <li class="agent-row">
+          <span class="agent-row__main">
+            <span class="agent-row__name">${escapeHtml(a.name)}</span>
+            <span class="chip">${escapeHtml(a.agentType)}</span>
+          </span>
+          <span class="agent-row__rating">${escapeHtml(a.rating)}</span>
+        </li>`)
       .join("");
-    searchResults.innerHTML = `
-      <table class="table table-striped">
-        <thead><tr><th>Name</th><th>Type</th><th>Rating</th></tr></thead>
-        <tbody>${rows}</tbody>
-      </table>`;
+    searchResults.innerHTML = `<ul class="agent-list">${rows}</ul>`;
   } catch (err) {
-    searchResults.innerHTML = `<p class="text-danger">${escapeHtml(err.message)}</p>`;
+    searchResults.innerHTML = `<p class="error">${escapeHtml(err.message)}</p>`;
   }
 });
 
@@ -80,10 +83,10 @@ addForm.addEventListener("submit", async e => {
 
   try {
     const created = await addAgent(agent);
-    addMessage.innerHTML = `<div class="alert alert-success">Agent "${escapeHtml(created.name)}" added!</div>`;
+    addMessage.innerHTML = `<div class="note note--ok">Agent “${escapeHtml(created.name)}” added.</div>`;
     addForm.reset();
   } catch (err) {
     // Leave the form filled in so the user can fix and resubmit.
-    addMessage.innerHTML = `<div class="alert alert-danger">${escapeHtml(err.message)}</div>`;
+    addMessage.innerHTML = `<div class="note note--error">${escapeHtml(err.message)}</div>`;
   }
 });
